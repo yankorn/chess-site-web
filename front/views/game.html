@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {{> head}}
+    <meta charset="UTF-8">
+    <title>Modern Chess Room</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .game-wrapper {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            display: flex;
+            gap: 30px;
+        }
+
+        #myBoard {
+            width: 500px;
+        }
+
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 260px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.08);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .card label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            color: #00e0ff;
+        }
+
+        /* PGN scroll area */
+        .pgn-container {
+            height: 220px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        /* Table style */
+        #pgnTable {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+            font-size: 14px;
+        }
+
+        #pgnTable th {
+            color: #00e0ff;
+            padding: 5px;
+        }
+
+        #pgnTable td {
+            padding: 4px;
+            text-align: center;
+        }
+
+        #pgnTable tr:nth-child(even) {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* highlight ช่องที่เลือก */
+        .square-selected {
+            background-color: rgba(255,255,0,0.4) !important;
+        }
+
+        /* highlight ช่องที่เดินได้ */
+        .square-highlight {
+            background: radial-gradient(circle, rgba(0,255,0,0.5) 40%, transparent 42%);
+        }
+
+        .exit-btn {
+            margin-top: auto;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ff4e50, #f00000);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .exit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255,0,0,0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game-wrapper">
+
+    <div id="myBoard"></div>
+
+    <div class="side-panel">
+
+        <div class="card">
+            <label>Status</label>
+            <div id="status"></div>
+        </div>
+
+        <div class="card">
+
+            <label>Moves</label>
+
+            <div class="pgn-container">
+
+                <table id="pgnTable">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>White</th>
+                            <th>Black</th>
+                        </tr>
+                    </thead>
+
+                    <tbody></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <button class="exit-btn" onclick="exitGame()">
+            ออกจากเกม
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let playerColor = '{{color}}';
+
+function exitGame() {
+
+    if(confirm("คุณต้องการออกจากเกมใช่ไหม?")) {
+
+        window.location.href = "/";
+
+    }
+
+}
+
+</script>
+
+
+<script src="/public/js/index.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {{> head}}
+    <meta charset="UTF-8">
+    <title>Chess Lobby</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #1f2937, #0f172a 70%);
+            color: #fff;
+        }
+
+        .card {
+            width: 420px;
+            padding: 45px 35px;
+            border-radius: 24px;
+            background: linear-gradient(145deg, #1e293b, #111827);
+            box-shadow:
+                0 25px 60px rgba(0,0,0,0.6),
+                inset 0 0 0 1px rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .input-wrapper {
+            margin-bottom: 25px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+            background: #0f172a;
+            color: #fff;
+            box-shadow: inset 0 0 0 1px #334155;
+            transition: 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            box-shadow: inset 0 0 0 2px #6366f1;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .create-btn {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+        }
+
+        .join-btn {
+            background: linear-gradient(135deg, #10b981, #22c55e);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        #errorMessage {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #f87171;
+            min-height: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="title">♟ Chess Room</div>
+
+    <div class="input-wrapper">
+        <input type="text" id="codeInput" placeholder="Enter Game Code">
+    </div>
+
+    <div class="buttons">
+        <button id="createGame" class="btn create-btn">Create Game</button>
+        <button id="joinGame" class="btn join-btn">Join Game</button>
+    </div>
+
+    <div id="errorMessage"></div>
+</div>
+
+<script>
+    $('#createGame').on('click', function() {
+        const code = $('#codeInput').val().trim();
+        if(code === '') {
+            $('#errorMessage').text('Please enter a game code');
+            return;
+        }
+        window.location.replace('/white?code=' + code);
+    });
+
+    $('#joinGame').on('click', function() {
+        const code = $('#codeInput').val().trim();
+        if(code === '') {
+            $('#errorMessage').text('Please enter a game code');
+            return;
+        }
+        window.location.replace('/black?code=' + code);
+    });
+
+    var urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') == 'invalidCode') {
+        $('#errorMessage').text('Invalid invite code');
+    }
+</script>
+
+</body>
+</html>
